@@ -4,8 +4,8 @@ from typing import Annotated
 
 from pydantic import Field
 
-from vantic_mcp.audit.logger import audit_wrap
-from vantic_mcp.integrations.docker_client import (
+from spectre_mcp.audit.logger import audit_wrap
+from spectre_mcp.integrations.docker_client import (
     container_health,
     container_logs,
     container_summary,
@@ -15,10 +15,10 @@ from vantic_mcp.integrations.docker_client import (
     list_images,
     list_volumes,
 )
-from vantic_mcp.integrations.docker_client import (
+from spectre_mcp.integrations.docker_client import (
     inspect_container as container_inspect,
 )
-from vantic_mcp.models.docker import (
+from spectre_mcp.models.docker import (
     ContainerHealth,
     ContainerInspect,
     ContainerSummary,

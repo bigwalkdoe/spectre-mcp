@@ -1,4 +1,4 @@
-from vantic_mcp.security.redactor import redact_object, redact_text
+from spectre_mcp.security.redactor import redact_object, redact_text
 
 
 def test_redact_text_password():

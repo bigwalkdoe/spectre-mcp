@@ -1,10 +1,10 @@
 from unittest.mock import patch
 
-from vantic_mcp.tools.services import service_status
+from spectre_mcp.tools.services import service_status
 
 
 def test_service_status_missing_systemctl():
-    with patch("vantic_mcp.integrations.systemd.CommandRunner.run") as m:
+    with patch("spectre_mcp.integrations.systemd.CommandRunner.run") as m:
         m.return_value.returncode = 127
         m.return_value.stdout = ""
         m.return_value.stderr = "systemctl: not found"

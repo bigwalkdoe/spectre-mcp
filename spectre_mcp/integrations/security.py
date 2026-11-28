@@ -7,9 +7,9 @@ from datetime import UTC, datetime
 
 from typing import Any
 
-from vantic_mcp.models.security import FirewallStatus, ListeningPort, SshConfigAudit, TlsCertInfo
-from vantic_mcp.security.command_runner import CommandRunner
-from vantic_mcp.security.path_guard import safe_resolve
+from spectre_mcp.models.security import FirewallStatus, ListeningPort, SshConfigAudit, TlsCertInfo
+from spectre_mcp.security.command_runner import CommandRunner
+from spectre_mcp.security.path_guard import safe_resolve
 
 
 def listening_ports() -> list[ListeningPort]:

@@ -2,10 +2,10 @@ from __future__ import annotations
 
 import re
 
-from vantic_mcp.models.services import JournalEntry, ServiceFailureDiagnostics, ServiceStatus
-from vantic_mcp.security.command_runner import CommandRunner
-from vantic_mcp.security.permissions import permissions
-from vantic_mcp.security.redactor import redact_text
+from spectre_mcp.models.services import JournalEntry, ServiceFailureDiagnostics, ServiceStatus
+from spectre_mcp.security.command_runner import CommandRunner
+from spectre_mcp.security.permissions import permissions
+from spectre_mcp.security.redactor import redact_text
 
 SERVICE_NAME_RE = re.compile(r"^[A-Za-z0-9_.@:-]+$")
 

@@ -1,4 +1,4 @@
-from vantic_mcp.security.permissions import PermissionPolicy
+from spectre_mcp.security.permissions import PermissionPolicy
 
 
 def test_service_allowed_with_allowlist():

@@ -1,6 +1,6 @@
-# Vantic MCP
+# Spectre MCP
 
-Vantic MCP is a read-only infrastructure operations MCP server for AI assistants. It provides structured access to host metrics, Docker, systemd services, security posture, backups, and diagnostic workflows.
+Spectre MCP is a read-only infrastructure operations MCP server for AI assistants. It provides structured access to host metrics, Docker, systemd services, security posture, backups, and diagnostic workflows.
 
 ## Features
 
@@ -32,7 +32,7 @@ Copy `.env.example` to `.env` and adjust.
 ## Run
 
 ```bash
-vantic-mcp
+spectre-mcp
 ```
 
 The server uses stdio transport by default and exposes no network port.
@@ -44,11 +44,11 @@ Add to your OpenCode config:
 ```json
 {
   "mcp": {
-    "vantic-mcp": {
+    "spectre-mcp": {
       "type": "local",
-      "command": ["vantic-mcp"],
+      "command": ["spectre-mcp"],
       "environment": {
-        "VANTIC_READ_ONLY_MODE": "true"
+        "SPECTRE_READ_ONLY_MODE": "true"
       },
       "enabled": true
     }
@@ -61,13 +61,13 @@ Add to your OpenCode config:
 Build:
 
 ```bash
-docker build -t vantic-mcp .
+docker build -t spectre-mcp .
 ```
 
 Run (stdio):
 
 ```bash
-docker run -i --rm vantic-mcp
+docker run -i --rm spectre-mcp
 ```
 
 See `docker-compose.yml` for a default no-port deployment. Docker socket access is optional and has security implications; only enable with a read-only socket proxy or trusted environment.

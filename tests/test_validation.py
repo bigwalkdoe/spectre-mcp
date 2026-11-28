@@ -1,7 +1,7 @@
 import pytest
 from fastmcp import Client
 
-from vantic_mcp.server import mcp
+from spectre_mcp.server import mcp
 
 
 @pytest.mark.asyncio

@@ -4,17 +4,17 @@ from typing import Annotated
 
 from pydantic import Field
 
-from vantic_mcp.audit.logger import audit_wrap
-from vantic_mcp.integrations.systemd import (
+from spectre_mcp.audit.logger import audit_wrap
+from spectre_mcp.integrations.systemd import (
     journal_search as _journal_search,
 )
-from vantic_mcp.integrations.systemd import (
+from spectre_mcp.integrations.systemd import (
     service_failure_diagnostics as _service_failure_diagnostics,
 )
-from vantic_mcp.integrations.systemd import (
+from spectre_mcp.integrations.systemd import (
     service_status as _service_status,
 )
-from vantic_mcp.models.services import JournalEntry, ServiceFailureDiagnostics, ServiceStatus
+from spectre_mcp.models.services import JournalEntry, ServiceFailureDiagnostics, ServiceStatus
 
 
 @audit_wrap("service_status")

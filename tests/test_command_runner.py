@@ -3,8 +3,8 @@ from unittest.mock import patch
 
 import pytest
 
-from vantic_mcp.models.common import CommandResult
-from vantic_mcp.security.command_runner import CommandNotAllowed, CommandRunner
+from spectre_mcp.models.common import CommandResult
+from spectre_mcp.security.command_runner import CommandNotAllowed, CommandRunner
 
 
 def test_disallowed_program():

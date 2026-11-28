@@ -5,13 +5,13 @@ from typing import Annotated
 
 from pydantic import Field
 
-from vantic_mcp.audit.logger import audit_wrap
-from vantic_mcp.models.common import DiagnosticReport, Finding
-from vantic_mcp.tools.backups import backup_status, restic_status
-from vantic_mcp.tools.docker import docker_container_health, docker_containers, docker_daemon_health
-from vantic_mcp.tools.host import host_cpu_memory, host_disk_usage, host_os_info
-from vantic_mcp.tools.security import listening_ports, security_baseline
-from vantic_mcp.tools.services import service_failure_diagnostics, service_status
+from spectre_mcp.audit.logger import audit_wrap
+from spectre_mcp.models.common import DiagnosticReport, Finding
+from spectre_mcp.tools.backups import backup_status, restic_status
+from spectre_mcp.tools.docker import docker_container_health, docker_containers, docker_daemon_health
+from spectre_mcp.tools.host import host_cpu_memory, host_disk_usage, host_os_info
+from spectre_mcp.tools.security import listening_ports, security_baseline
+from spectre_mcp.tools.services import service_failure_diagnostics, service_status
 
 
 @audit_wrap("incident_diagnose")

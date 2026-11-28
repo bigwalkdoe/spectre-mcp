@@ -1,7 +1,7 @@
 import pytest
 from pydantic import ValidationError
 
-from vantic_mcp.config import Settings
+from spectre_mcp.config import Settings
 
 
 def test_invalid_max_log_output():

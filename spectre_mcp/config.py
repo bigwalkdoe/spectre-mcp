@@ -12,7 +12,7 @@ def _parse_csv(value: str) -> list[str]:
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
-        env_prefix="VANTIC_",
+        env_prefix="SPECTRE_",
         env_file=".env",
         env_file_encoding="utf-8",
         extra="ignore",
@@ -23,7 +23,7 @@ class Settings(BaseSettings):
     allowed_systemd_services: list[str] = Field(default_factory=list)
     max_log_output_bytes: int = Field(default=65536, ge=1024, le=10_000_000)
     command_timeout_seconds: int = Field(default=15, ge=1, le=300)
-    audit_log_path: Path = Field(default=Path.home() / ".vantic" / "audit.log")
+    audit_log_path: Path = Field(default=Path.home() / ".spectre" / "audit.log")
     log_level: str = Field(default="INFO")
 
     # Optional integrations

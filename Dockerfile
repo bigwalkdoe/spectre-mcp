@@ -8,9 +8,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 COPY pyproject.toml README.md LICENSE ./
-COPY vantic_mcp ./vantic_mcp
+COPY spectre_mcp ./spectre_mcp
 
 RUN pip install --no-cache-dir .
 
 # Default: stdio transport, no network port exposed
-ENTRYPOINT ["vantic-mcp"]
+ENTRYPOINT ["spectre-mcp"]

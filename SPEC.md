@@ -1,12 +1,12 @@
-# Vantic MCP — One-Off Build Prompt
+# Spectre MCP — One-Off Build Prompt
 
 You are a senior MCP engineer, Python systems architect, Linux infrastructure engineer, and security-focused product developer.
 
-Build Vantic MCP, a commercially viable, platform-agnostic infrastructure operations MCP server.
+Build Spectre MCP, a commercially viable, platform-agnostic infrastructure operations MCP server.
 
 ## Product objective
 
-Vantic MCP provides AI assistants with a secure, structured interface for inspecting, diagnosing, maintaining, and eventually remediating infrastructure.
+Spectre MCP provides AI assistants with a secure, structured interface for inspecting, diagnosing, maintaining, and eventually remediating infrastructure.
 
 Target users:
 
@@ -117,18 +117,18 @@ Create a permission architecture that can support future controlled remediation 
 
 Use a modular structure:
 
-- "vantic_mcp/server.py"
-- "vantic_mcp/config.py"
-- "vantic_mcp/security/"
-- "vantic_mcp/tools/host.py"
-- "vantic_mcp/tools/docker.py"
-- "vantic_mcp/tools/services.py"
-- "vantic_mcp/tools/security.py"
-- "vantic_mcp/tools/backups.py"
-- "vantic_mcp/tools/diagnostics.py"
-- "vantic_mcp/integrations/"
-- "vantic_mcp/models/"
-- "vantic_mcp/audit/"
+- "spectre_mcp/server.py"
+- "spectre_mcp/config.py"
+- "spectre_mcp/security/"
+- "spectre_mcp/tools/host.py"
+- "spectre_mcp/tools/docker.py"
+- "spectre_mcp/tools/services.py"
+- "spectre_mcp/tools/security.py"
+- "spectre_mcp/tools/backups.py"
+- "spectre_mcp/tools/diagnostics.py"
+- "spectre_mcp/integrations/"
+- "spectre_mcp/models/"
+- "spectre_mcp/audit/"
 
 Separate tool registration, business logic, infrastructure integrations, security policy, and data models.
 

@@ -6,10 +6,10 @@ import time
 from datetime import UTC, datetime
 from pathlib import Path
 
-from vantic_mcp.config import settings
-from vantic_mcp.models.backups import BackupStatus, ResticStatus
-from vantic_mcp.security.command_runner import CommandRunner
-from vantic_mcp.security.path_guard import safe_resolve
+from spectre_mcp.config import settings
+from spectre_mcp.models.backups import BackupStatus, ResticStatus
+from spectre_mcp.security.command_runner import CommandRunner
+from spectre_mcp.security.path_guard import safe_resolve
 
 BACKUP_AGE_THRESHOLD_HOURS = 24
 

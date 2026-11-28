@@ -4,8 +4,8 @@ import logging
 
 from fastmcp import FastMCP
 
-from vantic_mcp.config import settings
-from vantic_mcp.tools import (
+from spectre_mcp.config import settings
+from spectre_mcp.tools import (
     backup_age,
     backup_audit,
     backup_destination_verification,
@@ -37,7 +37,7 @@ from vantic_mcp.tools import (
 logging.basicConfig(level=getattr(logging, settings.log_level, logging.INFO))
 
 mcp = FastMCP(
-    name="Vantic MCP",
+    name="Spectre MCP",
     instructions="Read-only infrastructure operations and diagnostics MCP server.",
 )
 

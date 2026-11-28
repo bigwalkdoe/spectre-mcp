@@ -10,8 +10,8 @@ except Exception:  # pragma: no cover
     DockerException = Exception
     NotFound = Exception
 
-from vantic_mcp.config import settings
-from vantic_mcp.models.docker import (
+from spectre_mcp.config import settings
+from spectre_mcp.models.docker import (
     ContainerHealth,
     ContainerInspect,
     ContainerSummary,
@@ -19,8 +19,8 @@ from vantic_mcp.models.docker import (
     ImageInfo,
     VolumeInfo,
 )
-from vantic_mcp.security.permissions import permissions
-from vantic_mcp.security.redactor import redact_object, redact_text
+from spectre_mcp.security.permissions import permissions
+from spectre_mcp.security.redactor import redact_object, redact_text
 
 
 def _client():

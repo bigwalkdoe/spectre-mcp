@@ -1,4 +1,4 @@
-from vantic_mcp.security.path_guard import PathTraversalError, is_safe_path, safe_resolve
+from spectre_mcp.security.path_guard import PathTraversalError, is_safe_path, safe_resolve
 
 
 def test_path_traversal_rejected():

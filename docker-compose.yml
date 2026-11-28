@@ -1,22 +1,22 @@
 services:
-  vantic-mcp:
+  spectre-mcp:
     build: .
-    image: vantic-mcp:latest
+    image: spectre-mcp:latest
     stdin_open: true
     tty: true
     # No ports are published by default.
     environment:
-      - VANTIC_READ_ONLY_MODE=true
-      - VANTIC_LOG_LEVEL=INFO
+      - SPECTRE_READ_ONLY_MODE=true
+      - SPECTRE_LOG_LEVEL=INFO
     volumes:
       # Optional: mount host proc for host metrics (Linux only). Uncomment if needed.
       # - /proc:/host/proc:ro
       # Optional: audit log persistence
-      - vantic-audit:/var/lib/vantic
+      - spectre-audit:/var/lib/spectre
     # Docker socket access is NOT enabled by default due to security implications.
     # To enable container inspection, uncomment the following (read-only socket proxy recommended):
     # volumes:
     #   - /var/run/docker.sock:/var/run/docker.sock:ro
 
 volumes:
-  vantic-audit:
+  spectre-audit:

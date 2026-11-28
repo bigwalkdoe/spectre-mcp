@@ -4,20 +4,20 @@ from typing import Annotated
 
 from pydantic import Field
 
-from vantic_mcp.audit.logger import audit_wrap
-from vantic_mcp.integrations.backups import (
+from spectre_mcp.audit.logger import audit_wrap
+from spectre_mcp.integrations.backups import (
     backup_age as _backup_age,
 )
-from vantic_mcp.integrations.backups import (
+from spectre_mcp.integrations.backups import (
     backup_destination_verification as _backup_destination_verification,
 )
-from vantic_mcp.integrations.backups import (
+from spectre_mcp.integrations.backups import (
     backup_status as _backup_status,
 )
-from vantic_mcp.integrations.backups import (
+from spectre_mcp.integrations.backups import (
     restic_status as _restic_status,
 )
-from vantic_mcp.models.backups import BackupStatus, ResticStatus
+from spectre_mcp.models.backups import BackupStatus, ResticStatus
 
 
 @audit_wrap("backup_status")

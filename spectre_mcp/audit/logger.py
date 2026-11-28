@@ -5,8 +5,8 @@ import time
 from pathlib import Path
 from typing import Any
 
-from vantic_mcp.config import settings
-from vantic_mcp.security.redactor import redact_object
+from spectre_mcp.config import settings
+from spectre_mcp.security.redactor import redact_object
 
 
 class AuditLogger:

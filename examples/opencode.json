@@ -1,11 +1,11 @@
 {
   "mcp": {
-    "vantic-mcp": {
+    "spectre-mcp": {
       "type": "local",
-      "command": ["python", "-m", "vantic_mcp.server"],
+      "command": ["python", "-m", "spectre_mcp.server"],
       "environment": {
-        "VANTIC_READ_ONLY_MODE": "true",
-        "VANTIC_LOG_LEVEL": "INFO"
+        "SPECTRE_READ_ONLY_MODE": "true",
+        "SPECTRE_LOG_LEVEL": "INFO"
       },
       "enabled": true
     }

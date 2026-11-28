@@ -3,8 +3,8 @@ from __future__ import annotations
 import re
 import subprocess
 
-from vantic_mcp.config import settings
-from vantic_mcp.models.common import CommandResult
+from spectre_mcp.config import settings
+from spectre_mcp.models.common import CommandResult
 
 from .redactor import redact_text
 

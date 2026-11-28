@@ -6,8 +6,8 @@ import time
 
 import psutil
 
-from vantic_mcp.audit.logger import audit_wrap
-from vantic_mcp.models.host import CpuMemoryInfo, DiskUsage, NetworkInterface, OsInfo
+from spectre_mcp.audit.logger import audit_wrap
+from spectre_mcp.models.host import CpuMemoryInfo, DiskUsage, NetworkInterface, OsInfo
 
 
 @audit_wrap("host_cpu_memory")

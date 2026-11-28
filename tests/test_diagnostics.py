@@ -1,5 +1,5 @@
-from vantic_mcp.models.common import DiagnosticReport
-from vantic_mcp.tools.diagnostics import backup_audit, incident_diagnose, infrastructure_report
+from spectre_mcp.models.common import DiagnosticReport
+from spectre_mcp.tools.diagnostics import backup_audit, incident_diagnose, infrastructure_report
 
 
 def test_incident_diagnose_returns_report():

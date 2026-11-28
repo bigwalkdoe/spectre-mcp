@@ -4,21 +4,21 @@ from typing import Annotated, Any
 
 from pydantic import Field
 
-from vantic_mcp.audit.logger import audit_wrap
-from vantic_mcp.config import settings
-from vantic_mcp.integrations.security import (
+from spectre_mcp.audit.logger import audit_wrap
+from spectre_mcp.config import settings
+from spectre_mcp.integrations.security import (
     firewall_status as _firewall_status,
 )
-from vantic_mcp.integrations.security import (
+from spectre_mcp.integrations.security import (
     listening_ports as _listening_ports,
 )
-from vantic_mcp.integrations.security import (
+from spectre_mcp.integrations.security import (
     ssh_config_audit as _ssh_config_audit,
 )
-from vantic_mcp.integrations.security import (
+from spectre_mcp.integrations.security import (
     tls_cert_expiry as _tls_cert_expiry,
 )
-from vantic_mcp.models.security import (
+from spectre_mcp.models.security import (
     FirewallStatus,
     ListeningPort,
     SecurityBaselineReport,

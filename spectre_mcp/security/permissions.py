@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from vantic_mcp.config import settings
+from spectre_mcp.config import settings
 
 
 class PermissionPolicy:
