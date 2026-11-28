@@ -4,7 +4,6 @@ import re
 import socket
 import ssl
 from datetime import UTC, datetime
-
 from typing import Any
 
 from spectre_mcp.models.security import FirewallStatus, ListeningPort, SshConfigAudit, TlsCertInfo
