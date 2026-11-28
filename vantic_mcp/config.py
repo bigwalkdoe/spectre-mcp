@@ -1,0 +1,50 @@
+from __future__ import annotations
+
+from pathlib import Path
+
+from pydantic import Field, field_validator
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+def _parse_csv(value: str) -> list[str]:
+    return [item.strip() for item in value.split(",") if item.strip()]
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(
+        env_prefix="VANTIC_",
+        env_file=".env",
+        env_file_encoding="utf-8",
+        extra="ignore",
+    )
+
+    read_only_mode: bool = Field(default=True)
+    allowed_docker_resources: list[str] = Field(default_factory=list)
+    allowed_systemd_services: list[str] = Field(default_factory=list)
+    max_log_output_bytes: int = Field(default=65536, ge=1024, le=10_000_000)
+    command_timeout_seconds: int = Field(default=15, ge=1, le=300)
+    audit_log_path: Path = Field(default=Path.home() / ".vantic" / "audit.log")
+    log_level: str = Field(default="INFO")
+
+    # Optional integrations
+    restic_repository: str = Field(default="")
+    restic_password_file: str = Field(default="")
+    backup_directories: list[str] = Field(default_factory=list)
+    tls_cert_paths: list[str] = Field(default_factory=list)
+
+    @field_validator("allowed_docker_resources", "allowed_systemd_services", "backup_directories", "tls_cert_paths", mode="before")
+    @classmethod
+    def _csv_or_list(cls, value):
+        if value is None:
+            return []
+        if isinstance(value, str):
+            return _parse_csv(value)
+        return value
+
+    @field_validator("log_level")
+    @classmethod
+    def _log_level(cls, value: str) -> str:
+        return value.upper()
+
+
+settings = Settings()
