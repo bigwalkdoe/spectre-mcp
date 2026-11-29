@@ -25,6 +25,7 @@ class Settings(BaseSettings):
     command_timeout_seconds: int = Field(default=15, ge=1, le=300)
     audit_log_path: Path = Field(default=Path.home() / ".spectre" / "audit.log")
     log_level: str = Field(default="INFO")
+    log_format: str = Field(default="text")  # "text" or "json"
 
     # Optional integrations
     restic_repository: str = Field(default="")
@@ -41,10 +42,13 @@ class Settings(BaseSettings):
             return _parse_csv(value)
         return value
 
-    @field_validator("log_level")
+    @field_validator("log_format")
     @classmethod
-    def _log_level(cls, value: str) -> str:
-        return value.upper()
+    def _log_format(cls, value: str) -> str:
+        v = value.lower()
+        if v not in ("text", "json"):
+            raise ValueError("log_format must be 'text' or 'json'")
+        return v
 
 
 settings = Settings()

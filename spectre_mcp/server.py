@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json as _json
 import logging
 import signal
 import sys
@@ -36,7 +37,25 @@ from spectre_mcp.tools import (
     tls_cert_expiry,
 )
 
-logging.basicConfig(level=getattr(logging, settings.log_level, logging.INFO))
+import json as _json
+
+if settings.log_format == "json":
+    class _JsonFormatter(logging.Formatter):
+        def format(self, record):
+            payload = {
+                "timestamp": self.formatTime(record, "%Y-%m-%dT%H:%M:%SZ"),
+                "level": record.levelname,
+                "logger": record.name,
+                "message": record.getMessage(),
+            }
+            if record.exc_info:
+                payload["exc_info"] = self.formatException(record.exc_info)
+            return _json.dumps(payload)
+    _handler = logging.StreamHandler()
+    _handler.setFormatter(_JsonFormatter())
+    logging.basicConfig(level=getattr(logging, settings.log_level, logging.INFO), handlers=[_handler])
+else:
+    logging.basicConfig(level=getattr(logging, settings.log_level, logging.INFO))
 
 mcp = FastMCP(
     name="Spectre MCP",
