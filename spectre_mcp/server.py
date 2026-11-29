@@ -104,6 +104,18 @@ import signal
 import sys
 
 def main() -> None:
+    if settings.restic_password_file:
+        import os
+        import stat
+
+        p = settings.restic_password_file
+        try:
+            mode = os.stat(p).st_mode
+            if mode & stat.S_IROTH or mode & stat.S_IWOTH or mode & stat.S_IXOTH:
+                logging.warning("Restic password file %s is world-accessible; restrict permissions.", p)
+        except FileNotFoundError:
+            logging.warning("Restic password file %s not found.", p)
+
     def _handle_signal(signum, frame):
         logging.info("Received signal %s, shutting down.", signum)
         sys.exit(0)

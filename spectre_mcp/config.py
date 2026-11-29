@@ -26,6 +26,9 @@ class Settings(BaseSettings):
     audit_log_path: Path = Field(default=Path.home() / ".spectre" / "audit.log")
     log_level: str = Field(default="INFO")
     log_format: str = Field(default="text")  # "text" or "json"
+    metrics_enabled: bool = Field(default=False)
+    metrics_port: int = Field(default=9090, ge=1, le=65535)
+    max_concurrency: int = Field(default=8, ge=1, le=256)
 
     # Optional integrations
     restic_repository: str = Field(default="")

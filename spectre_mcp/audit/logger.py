@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import time
+import uuid
 from pathlib import Path
 from typing import Any
 
@@ -20,6 +21,7 @@ class AuditLogger:
     def record(self, tool: str, arguments: Any, status: str, duration_ms: float, error: str | None = None) -> None:
         entry = {
             "timestamp": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+            "request_id": str(uuid.uuid4()),
             "tool": tool,
             "arguments": redact_object(arguments),
             "status": status,
@@ -32,6 +34,13 @@ class AuditLogger:
                 f.write(json.dumps(entry) + "\n")
         except Exception:
             # Never fail tool invocation due to audit logging.
+            pass
+        try:
+            from spectre_mcp.metrics import TOOL_CALLS, TOOL_DURATION
+
+            TOOL_CALLS.labels(tool=tool, status=status).inc()
+            TOOL_DURATION.labels(tool=tool).observe(duration_ms / 1000.0)
+        except Exception:
             pass
 
 
@@ -53,13 +62,16 @@ class audit_wrap:
 
         @functools.wraps(func)
         def wrapper(*args, **kwargs):
+            from spectre_mcp.concurrency import acquire
+
             start = time.perf_counter()
-            try:
-                result = func(*args, **kwargs)
-                audit_record(self.tool_name, kwargs if kwargs else {"args": args}, "success", (time.perf_counter() - start) * 1000)
-                return result
-            except Exception as e:
-                audit_record(self.tool_name, kwargs if kwargs else {"args": args}, "error", (time.perf_counter() - start) * 1000, str(e))
-                raise
+            with acquire():
+                try:
+                    result = func(*args, **kwargs)
+                    audit_record(self.tool_name, kwargs if kwargs else {"args": args}, "success", (time.perf_counter() - start) * 1000)
+                    return result
+                except Exception as e:
+                    audit_record(self.tool_name, kwargs if kwargs else {"args": args}, "error", (time.perf_counter() - start) * 1000, str(e))
+                    raise
 
         return wrapper
