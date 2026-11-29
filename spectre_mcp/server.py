@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import logging
+import signal
+import sys
 
 from fastmcp import FastMCP
 
@@ -79,7 +81,16 @@ _register(backup_audit, "Audit backup posture and produce structured findings.")
 _register(infrastructure_report, "Generate a consolidated infrastructure report.")
 
 
+import signal
+import sys
+
 def main() -> None:
+    def _handle_signal(signum, frame):
+        logging.info("Received signal %s, shutting down.", signum)
+        sys.exit(0)
+
+    signal.signal(signal.SIGTERM, _handle_signal)
+    signal.signal(signal.SIGINT, _handle_signal)
     mcp.run(transport="stdio", show_banner=False)
 
 
