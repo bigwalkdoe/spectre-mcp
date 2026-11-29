@@ -1,0 +1,53 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: spectre-mcp
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: spectre-mcp
+  template:
+    metadata:
+      labels:
+        app: spectre-mcp
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65534
+      containers:
+        - name: spectre-mcp
+          image: spectre-mcp:latest
+          securityContext:
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+          env:
+            - name: SPECTRE_READ_ONLY_MODE
+              value: "true"
+            - name: SPECTRE_LOG_FORMAT
+              value: "json"
+            - name: SPECTRE_AUDIT_LOG_PATH
+              value: /var/lib/spectre/audit.log
+          volumeMounts:
+            - name: audit
+              mountPath: /var/lib/spectre
+          resources:
+            limits:
+              cpu: "1"
+              memory: 512Mi
+      volumes:
+        - name: audit
+          persistentVolumeClaim:
+            claimName: spectre-audit
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: spectre-audit
+spec:
+  accessModes: ["ReadWriteOnce"]
+  resources:
+    requests:
+      storage: 1Gi
