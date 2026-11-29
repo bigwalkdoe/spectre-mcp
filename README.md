@@ -4,6 +4,8 @@
 [![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue.svg)](pyproject.toml)
 [![Tests](https://img.shields.io/badge/tests-26%20passing-brightgreen.svg)](#testing)
 
+[![spectre MCP on mcprush](https://mcprush.com/badge/spectre-mcp/score.svg)](https://mcprush.com/to/spectre-mcp?ref=badge)
+
 Spectre MCP is a **read-only infrastructure operations MCP server** for AI assistants. It gives models a secure, structured way to inspect and diagnose Linux hosts, Docker, systemd services, security posture, and backups.
 
 ## Table of contents
