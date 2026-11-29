@@ -1,12 +1,21 @@
-# Spectre MCP
+<div align="center">
+
+# `spectre-mcp`
+
+**Read-only infrastructure operations MCP server for AI assistants**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue.svg)](pyproject.toml)
-[![Tests](https://img.shields.io/badge/tests-26%20passing-brightgreen.svg)](#testing)
+[![Tests](https://img.shields.io/badge/tests-29%20passing-brightgreen.svg)](#testing)
+[![MCP Compatible](https://img.shields.io/badge/MCP-compatible-8A2BE2.svg)](https://modelcontextprotocol.io)
 
 [![spectre MCP on mcprush](https://mcprush.com/badge/spectre-mcp/score.svg)](https://mcprush.com/to/spectre-mcp?ref=badge)
 
-Spectre MCP is a **read-only infrastructure operations MCP server** for AI assistants. It gives models a secure, structured way to inspect and diagnose Linux hosts, Docker, systemd services, security posture, and backups.
+Spectre MCP gives models a secure, structured way to inspect and diagnose Linux hosts, Docker, systemd services, security posture, and backups — without any write or remediation capability.
+
+</div>
+
+---
 
 ## Table of contents
 
@@ -72,6 +81,10 @@ All settings are environment-based (prefix `SPECTRE_`):
 | `SPECTRE_COMMAND_TIMEOUT_SECONDS` | `15` | Subprocess timeout |
 | `SPECTRE_AUDIT_LOG_PATH` | `~/.spectre/audit.log` | Audit log location |
 | `SPECTRE_LOG_LEVEL` | `INFO` | Logging level |
+| `SPECTRE_LOG_FORMAT` | `text` | `text` or `json` |
+| `SPECTRE_METRICS_ENABLED` | `false` | Enable Prometheus metrics HTTP server |
+| `SPECTRE_METRICS_PORT` | `9090` | Metrics port |
+| `SPECTRE_MAX_CONCURRENCY` | `8` | Max concurrent tool invocations |
 | `SPECTRE_RESTIC_REPOSITORY` | _(empty)_ | Restic repository path |
 | `SPECTRE_BACKUP_DIRECTORIES` | _(empty)_ | Comma-separated backup paths |
 | `SPECTRE_TLS_CERT_PATHS` | _(empty)_ | Comma-separated certificate paths |
@@ -116,6 +129,10 @@ docker run -i --rm spectre-mcp
 ```
 
 `docker-compose.yml` provides a default no-port deployment. Docker socket and host filesystem mounts are **not** enabled by default — document and enable them only in trusted environments.
+
+## Production deployment
+
+See [`docs/production.md`](docs/production.md) for environment reference, Docker, and Kubernetes manifests (`k8s/deployment.yaml`).
 
 ## Testing
 
