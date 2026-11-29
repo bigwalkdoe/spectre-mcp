@@ -14,8 +14,11 @@ except Exception:  # pragma: no cover
         def observe(self, *a, **k):
             pass
 
-    Counter = lambda *a, **k: _Noop()  # type: ignore
-    Histogram = lambda *a, **k: _Noop()  # type: ignore
+    def Counter(*a, **k):  # type: ignore
+        return _Noop()
+
+    def Histogram(*a, **k):  # type: ignore
+        return _Noop()
     start_http_server = None  # type: ignore
 
 

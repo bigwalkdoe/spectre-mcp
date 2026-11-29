@@ -37,8 +37,6 @@ from spectre_mcp.tools import (
     tls_cert_expiry,
 )
 
-import json as _json
-
 if settings.log_format == "json":
     class _JsonFormatter(logging.Formatter):
         def format(self, record):
@@ -100,8 +98,6 @@ _register(backup_audit, "Audit backup posture and produce structured findings.")
 _register(infrastructure_report, "Generate a consolidated infrastructure report.")
 
 
-import signal
-import sys
 
 def main() -> None:
     if settings.restic_password_file:

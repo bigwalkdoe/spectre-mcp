@@ -1,4 +1,3 @@
-import os
 
 from spectre_mcp.config import Settings
 
