@@ -8,7 +8,6 @@
 [![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue.svg)](pyproject.toml)
 [![Tests](https://img.shields.io/badge/tests-29%20passing-brightgreen.svg)](#testing)
 [![MCP Compatible](https://img.shields.io/badge/MCP-compatible-8A2BE2.svg)](https://modelcontextprotocol.io)
-[![mcprush](https://mcprush.com/badge/spectre-mcp/score.svg)](https://mcprush.com/to/spectre-mcp?ref=badge)
 
 Spectre MCP gives models a secure, structured way to inspect and diagnose Linux hosts, Docker, systemd services, security posture, and backups — without any write or remediation capability.
 
