@@ -14,6 +14,8 @@ Spectre MCP gives models a secure, structured way to inspect and diagnose Linux 
 
 </div>
 
+MCP Registry: `mcp-name: io.github.bigwalkdoe/spectre-mcp`
+
 ---
 
 ## Table of contents

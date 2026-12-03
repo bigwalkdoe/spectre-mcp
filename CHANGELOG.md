@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.2.3] - 2026-12-03
+
+### Added
+- MCP Registry metadata (`server.json`) and `mcp-name` ownership marker in README for registry publishing.
+
 ## [0.2.0] - 2026-11-29
 
 ### Added
