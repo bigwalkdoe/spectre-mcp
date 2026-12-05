@@ -30,6 +30,12 @@ class Settings(BaseSettings):
     metrics_port: int = Field(default=9090, ge=1, le=65535)
     max_concurrency: int = Field(default=8, ge=1, le=256)
 
+    # Suite API integration
+    api_url: str = Field(default="http://127.0.0.1:8106")
+    api_key: str = Field(default="")
+    api_key_file: str = Field(default="")
+    api_connect_timeout_seconds: int = Field(default=5, ge=1, le=60)
+
     # Optional integrations
     restic_repository: str = Field(default="")
     restic_password_file: str = Field(default="")
