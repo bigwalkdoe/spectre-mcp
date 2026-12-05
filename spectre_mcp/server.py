@@ -6,6 +6,7 @@ import signal
 import sys
 
 from fastmcp import FastMCP
+from mcp.types import ToolAnnotations
 
 from spectre_mcp.config import settings
 from spectre_mcp.tools import (
@@ -36,6 +37,7 @@ from spectre_mcp.tools import (
     ssh_config_audit,
     tls_cert_expiry,
 )
+from spectre_mcp.tools import suite as suite_tools
 
 if settings.log_format == "json":
     class _JsonFormatter(logging.Formatter):
@@ -61,8 +63,37 @@ mcp = FastMCP(
 )
 
 
-def _register(func, description: str):
-    mcp.tool(description=description)(func)
+def _register(
+    func,
+    description: str,
+    annotations: ToolAnnotations | None = None,
+    output_schema: dict[str, object] | None = None,
+):
+    return mcp.tool(description=description, annotations=annotations, output_schema=output_schema)(func)
+
+
+_READ_ONLY = ToolAnnotations(
+    read_only_hint=True,
+    destructive_hint=False,
+    idempotent_hint=True,
+    open_world_hint=False,
+)
+_NOT_READ_ONLY = ToolAnnotations(read_only_hint=False)
+_DESTRUCTIVE = ToolAnnotations(destructive_hint=True)
+_DESTRUCTIVE_IDEMPOTENT = ToolAnnotations(destructive_hint=True, idempotent_hint=True)
+
+
+_OUTPUT_SCHEMA: dict[str, object] = {
+    "type": "object",
+    "properties": {},
+    "required": ["ok"],
+}
+
+
+def _schema_for(return_type: object) -> dict[str, object] | None:
+    """Minimal output schema per registered tool; structured tools declare their envelope."""
+    del return_type
+    return _OUTPUT_SCHEMA
 
 
 _register(host_cpu_memory, "Return CPU, memory, load, and uptime information for the host.")
@@ -96,6 +127,29 @@ _register(restic_status, "Return Restic repository status when configured.")
 _register(incident_diagnose, "Diagnose an incident using host, Docker, service, and security evidence.")
 _register(backup_audit, "Audit backup posture and produce structured findings.")
 _register(infrastructure_report, "Generate a consolidated infrastructure report.")
+
+# Spectre suite-backed tools (bridge to the suite FastAPI control plane).
+_register(suite_tools.spectre_status, "Return the Spectre suite control-plane status, optionally for one agent.", annotations=_READ_ONLY)
+_register(suite_tools.spectre_health, "Return the Spectre suite monitoring health; refreshes metrics and threshold checks as a side effect.", annotations=_NOT_READ_ONLY)
+_register(suite_tools.spectre_actions_list, "List registered Spectre dispatch jobs, optionally filtered by group.", annotations=_READ_ONLY)
+_register(suite_tools.spectre_action_show, "Show resolved details for one Spectre dispatch job.", annotations=_READ_ONLY)
+_register(suite_tools.spectre_actions_verify, "Run the Spectre dispatch registry preflight check.", annotations=_READ_ONLY)
+_register(suite_tools.spectre_runs, "List recent Spectre action runs, optionally for one job.", annotations=_READ_ONLY)
+_register(suite_tools.spectre_workflows_list, "List Spectre workflow definitions.", annotations=_READ_ONLY)
+_register(suite_tools.spectre_workflow_history, "List Spectre workflow run history, optionally for one workflow.", annotations=_READ_ONLY)
+_register(suite_tools.spectre_events, "List recent Spectre events, optionally by event type.", annotations=_READ_ONLY)
+_register(suite_tools.spectre_reports_list, "List Spectre reports, optionally by report type.", annotations=_READ_ONLY)
+_register(suite_tools.spectre_report_get, "Get one Spectre report by id.", annotations=_READ_ONLY)
+_register(suite_tools.spectre_security_summary, "Return the Spectre security summary.", annotations=_READ_ONLY)
+_register(suite_tools.spectre_config_show, "Show the Spectre suite configuration (secrets redacted).", annotations=_READ_ONLY)
+_register(suite_tools.spectre_config_get, "Get one Spectre configuration key for a profile (secrets redacted).", annotations=_READ_ONLY)
+_register(suite_tools.spectre_schedule_list, "List Spectre scheduled workflows.", annotations=_READ_ONLY)
+_register(suite_tools.spectre_version, "Return Spectre suite version and API surface info.", annotations=_READ_ONLY)
+_register(suite_tools.spectre_action_run, "Run one Spectre dispatch job; confirm=true executes, otherwise returns a preview.", annotations=_NOT_READ_ONLY)
+_register(suite_tools.spectre_workflow_run, "Run a Spectre workflow; confirm=true executes, otherwise returns a preview.", annotations=_NOT_READ_ONLY)
+_register(suite_tools.spectre_config_set, "Set one Spectre configuration value for a profile; confirm=true executes, otherwise returns a preview.", annotations=_NOT_READ_ONLY)
+_register(suite_tools.spectre_schedule_add, "Add a Spectre scheduled workflow; confirm=true executes, otherwise returns a preview.", annotations=_NOT_READ_ONLY)
+_register(suite_tools.spectre_schedule_remove, "Remove a Spectre scheduled workflow; confirm=true executes, otherwise returns a preview.", annotations=_NOT_READ_ONLY)
 
 
 
