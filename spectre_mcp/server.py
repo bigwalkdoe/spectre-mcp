@@ -63,12 +63,23 @@ mcp = FastMCP(
 )
 
 
+_DEFAULT_OUTPUT_SCHEMA: dict[str, object] = {
+    "type": "object",
+    "properties": {"ok": {"type": "boolean"}},
+    "required": ["ok"],
+}
+
+
 def _register(
     func,
     description: str,
     annotations: ToolAnnotations | None = None,
     output_schema: dict[str, object] | None = None,
 ):
+    if annotations is None:
+        annotations = _READ_ONLY
+    if output_schema is None:
+        output_schema = _DEFAULT_OUTPUT_SCHEMA
     return mcp.tool(description=description, annotations=annotations, output_schema=output_schema)(func)
 
 
@@ -81,19 +92,6 @@ _READ_ONLY = ToolAnnotations(
 _NOT_READ_ONLY = ToolAnnotations(read_only_hint=False)
 _DESTRUCTIVE = ToolAnnotations(destructive_hint=True)
 _DESTRUCTIVE_IDEMPOTENT = ToolAnnotations(destructive_hint=True, idempotent_hint=True)
-
-
-_OUTPUT_SCHEMA: dict[str, object] = {
-    "type": "object",
-    "properties": {},
-    "required": ["ok"],
-}
-
-
-def _schema_for(return_type: object) -> dict[str, object] | None:
-    """Minimal output schema per registered tool; structured tools declare their envelope."""
-    del return_type
-    return _OUTPUT_SCHEMA
 
 
 _register(host_cpu_memory, "Return CPU, memory, load, and uptime information for the host.")
