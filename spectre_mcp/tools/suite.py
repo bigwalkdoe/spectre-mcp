@@ -2,7 +2,8 @@
 
 from __future__ import annotations
 
-from typing import Any, Awaitable, Callable
+from collections.abc import Awaitable, Callable
+from typing import Any
 
 from spectre_mcp.clients.suite_api import SuiteApiClient, SuiteApiError, SuiteApiUnavailableError, resolve_api_key
 from spectre_mcp.config import settings

@@ -6,7 +6,6 @@ import httpx
 import pytest
 
 from spectre_mcp.clients.suite_api import SuiteApiClient, SuiteApiError, SuiteApiTooOldError, SuiteApiUnavailableError
-from spectre_mcp.security.suite_policy import evaluate
 
 
 def _handler(request: httpx.Request) -> httpx.Response:
