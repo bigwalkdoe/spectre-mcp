@@ -2,17 +2,17 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.bigwalkdoe/spectre-mcp",
   "title": "spectre-mcp",
-  "description": "Read-only infrastructure operations MCP server for Linux hosts and Docker.",
+  "description": "Infrastructure operations MCP server: read-only Linux/Docker diagnostics plus gated Spectre suite actions.",
   "repository": {
     "url": "https://github.com/bigwalkdoe/spectre-mcp",
     "source": "github"
   },
-  "version": "0.2.3",
+  "version": "0.3.0",
   "packages": [
     {
       "registryType": "pypi",
       "identifier": "spectre-infra-mcp",
-      "version": "0.2.3",
+      "version": "0.3.0",
       "transport": {
         "type": "stdio"
       }

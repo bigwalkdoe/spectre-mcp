@@ -74,3 +74,26 @@ async def test_client_maps_http_status_error() -> None:
             await client.get("/api/does-not-exist")
     finally:
         await client.aclose()
+
+
+async def test_client_mutation_methods_use_suite_routes() -> None:
+    seen: list[tuple[str, str, dict[str, str]]] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen.append((request.method, request.url.path, dict(request.url.params)))
+        return httpx.Response(200, json={"ok": True})
+
+    client = SuiteApiClient(base_url="http://suite.test", api_key="test-key", transport=httpx.MockTransport(handler))
+    try:
+        await client.config_set(key="log_level", value="DEBUG", profile="default", confirm=True)
+        await client.schedule_add(name="nightly", schedule="0 3 * * *", workflow="backup", confirm=True)
+        await client.schedule_remove(name="nightly", confirm=True)
+        await client.workflow_run(name="backup", confirm=True)
+    finally:
+        await client.aclose()
+    assert seen == [
+        ("PUT", "/api/config/log_level", {"value": "DEBUG", "profile": "default"}),
+        ("POST", "/api/schedule", {"name": "nightly", "schedule": "0 3 * * *", "workflow": "backup"}),
+        ("DELETE", "/api/schedule/nightly", {}),
+        ("POST", "/api/workflows/backup", {}),
+    ]

@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "spectre-infra-mcp"
-version = "0.2.3"
-description = "Read-only infrastructure operations MCP server."
+version = "0.3.0"
+description = "Infrastructure operations MCP server: read-only Linux/Docker diagnostics plus gated Spectre suite actions."
 readme = "README.md"
 requires-python = ">=3.12"
 license = { text = "MIT" }

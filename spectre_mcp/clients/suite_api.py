@@ -108,16 +108,16 @@ class SuiteApiClient:
             raise SuiteApiUnavailableError(str(exc)) from exc
         return self._decode(response)
 
-    async def post(self, path: str, json_body: dict[str, Any] | None = None, timeout_seconds: float | None = None) -> dict[str, Any]:
+    async def post(self, path: str, json_body: dict[str, Any] | None = None, params: dict[str, Any] | None = None, timeout_seconds: float | None = None) -> dict[str, Any]:
         try:
-            response = await self._client.post(path, json=json_body, timeout=timeout_seconds or self.read_timeout_seconds)
+            response = await self._client.post(path, json=json_body, params=params, timeout=timeout_seconds or self.read_timeout_seconds)
         except httpx.HTTPError as exc:
             raise SuiteApiUnavailableError(str(exc)) from exc
         return self._decode(response)
 
-    async def put(self, path: str, json_body: dict[str, Any] | None = None, timeout_seconds: float | None = None) -> dict[str, Any]:
+    async def put(self, path: str, json_body: dict[str, Any] | None = None, params: dict[str, Any] | None = None, timeout_seconds: float | None = None) -> dict[str, Any]:
         try:
-            response = await self._client.put(path, json=json_body, timeout=timeout_seconds or self.read_timeout_seconds)
+            response = await self._client.put(path, json=json_body, params=params, timeout=timeout_seconds or self.read_timeout_seconds)
         except httpx.HTTPError as exc:
             raise SuiteApiUnavailableError(str(exc)) from exc
         return self._decode(response)
@@ -206,6 +206,13 @@ class SuiteApiClient:
     async def schedule_list(self) -> dict[str, Any]:
         return await self.get("/api/schedule")
 
+    async def delete(self, path: str, params: dict[str, Any] | None = None, timeout_seconds: float | None = None) -> dict[str, Any]:
+        try:
+            response = await self._client.delete(path, params=params, timeout=timeout_seconds or self.read_timeout_seconds)
+        except httpx.HTTPError as exc:
+            raise SuiteApiUnavailableError(str(exc)) from exc
+        return self._decode(response)
+
     # Suite surface: acts ----------------------------------------------------
 
     async def action_run(self, job: str, args: list[str] | None, confirm: bool, timeout_seconds: int | None) -> dict[str, Any]:
@@ -215,14 +222,27 @@ class SuiteApiClient:
         )
 
     async def workflow_run(self, name: str, confirm: bool) -> dict[str, Any]:
-        return await self.post(f"/api/workflows/{name}", json_body={"confirm": confirm})
+        # The suite API runs workflows via POST /api/workflows/{name}; there is no
+        # body/confirm parameter server-side, so confirm is enforced client-side by
+        # the tool layer before this is called.
+        del confirm
+        return await self.post(f"/api/workflows/{name}")
 
     async def config_set(self, key: str, value: str, profile: str, confirm: bool) -> dict[str, Any]:
-        return await self.put(f"/api/config/{key}", json_body={"confirm": confirm, "value": value, "profile": profile})
+        # The suite API takes value/profile as query params on PUT; confirm is
+        # enforced client-side by the tool layer before this is called.
+        del confirm
+        return await self.put(f"/api/config/{key}", params={"value": value, "profile": profile})
 
     async def schedule_add(self, name: str, schedule: str, workflow: str, confirm: bool) -> dict[str, Any]:
-        return await self.post("/api/schedule", json_body={"confirm": confirm, "name": name, "schedule": schedule, "workflow": workflow})
+        # The suite API takes name/schedule/workflow as query params on POST;
+        # confirm is enforced client-side by the tool layer before this is called.
+        del confirm
+        return await self.post("/api/schedule", params={"name": name, "schedule": schedule, "workflow": workflow})
 
     async def schedule_remove(self, name: str, confirm: bool) -> dict[str, Any]:
-        return await self.post(f"/api/schedule/{name}", json_body={"confirm": confirm})
+        # The suite API removes schedules via DELETE /api/schedule/{name}; confirm
+        # is enforced client-side by the tool layer before this is called.
+        del confirm
+        return await self.delete(f"/api/schedule/{name}")
 
