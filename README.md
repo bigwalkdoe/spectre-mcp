@@ -4,7 +4,7 @@
 
 **Infrastructure operations MCP server, read-only diagnostics plus gated Spectre suite actions**
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![License: Proprietary](https://img.shields.io/badge/License-Proprietary-yellow.svg)](LICENSE)
 [![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue.svg)](pyproject.toml)
 [![Tests](https://img.shields.io/badge/tests-49%20passing-brightgreen.svg)](#testing)
 [![MCP Compatible](https://img.shields.io/badge/MCP-compatible-8A2BE2.svg)](https://modelcontextprotocol.io)
@@ -290,8 +290,12 @@ Contributions are welcome. Please run tests, linting, and type checks before sub
 
 ## License
 
-Released under the [MIT License](LICENSE).
+Proprietary. Copyright (c) 2026 bigwalkdoe. All rights reserved.
+No use, copy, modify, distribute, or sublicense rights are granted except
+under a commercial license agreement. Commercial licenses:
+https://arcvanti-devtools.fly.dev/catalog/
 
-## License
+## Commercial License
 
-Free to use locally. For supported/licensed use, get a license at [Arcvanti Devtools](https://arcvanti-devtools.fly.dev/catalog/) — or get the [Bundle](https://arcvanti-devtools.fly.dev/catalog/) for all tools.
+Evaluate locally. For supported/production use, get a commercial license at [Arcvanti Devtools](https://arcvanti-devtools.fly.dev/catalog/) — or get the [Bundle](https://arcvanti-devtools.fly.dev/catalog/) for all tools.
+

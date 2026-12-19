@@ -8,7 +8,7 @@ version = "0.3.0"
 description = "Infrastructure operations MCP server: read-only Linux/Docker diagnostics plus gated Spectre suite actions."
 readme = "README.md"
 requires-python = ">=3.12"
-license = { text = "MIT" }
+license = { text = "Proprietary" }
 authors = [{ name = "Spectre", email = "bigwalkdoe@gmail.com" }]
 maintainers = [{ name = "Spectre", email = "bigwalkdoe@gmail.com" }]
 keywords = ["mcp", "infrastructure", "devops", "docker", "systemd", "monitoring", "diagnostics"]
@@ -16,7 +16,7 @@ classifiers = [
   "Development Status :: 3 - Alpha",
   "Intended Audience :: System Administrators",
   "Intended Audience :: Developers",
-  "License :: OSI Approved :: MIT License",
+  "License :: Other/Proprietary",
   "Programming Language :: Python :: 3",
   "Programming Language :: Python :: 3.12",
   "Topic :: System :: Systems Administration",
