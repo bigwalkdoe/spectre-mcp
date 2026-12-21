@@ -152,6 +152,10 @@ _register(suite_tools.spectre_schedule_remove, "Remove a Spectre scheduled workf
 
 
 def main() -> None:
+    from spectre_mcp.license import check as check_license
+
+    check_license()
+
     if settings.restic_password_file:
         import os
         import stat
