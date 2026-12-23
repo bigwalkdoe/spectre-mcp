@@ -20,30 +20,30 @@ MCP Registry: `mcp-name: io.github.bigwalkdoe/spectre-mcp`
 
 ## Table of contents
 
-- [Features](#features)
-- [Tools](#tools)
-- [Spectre suite integration](#spectre-suite-integration)
-- [Security model](#security-model)
-- [Installation](#installation)
-- [Configuration](#configuration)
-- [Running the server](#running-the-server)
-- [OpenCode configuration](#opencode-configuration)
-- [Docker deployment](#docker-deployment)
-- [Testing](#testing)
-- [Project structure](#project-structure)
-- [Limitations](#limitations)
-- [Contributing](#contributing)
-- [License](#license)
+• [Features](#features)
+• [Tools](#tools)
+• [Spectre suite integration](#spectre-suite-integration)
+• [Security model](#security-model)
+• [Installation](#installation)
+• [Configuration](#configuration)
+• [Running the server](#running-the-server)
+• [OpenCode configuration](#opencode-configuration)
+• [Docker deployment](#docker-deployment)
+• [Testing](#testing)
+• [Project structure](#project-structure)
+• [Limitations](#limitations)
+• [Contributing](#contributing)
+• [License](#license)
 
 ## Features
 
-- **Host**: CPU, memory, load, uptime, disk usage, inode exhaustion, OS/kernel info, network interfaces
-- **Docker**: daemon health, container inventory, health/restart counts, inspection, bounded logs, images, volumes
-- **Services**: systemd status, journal search, failure diagnostics
-- **Security**: listening ports, firewall status, SSH audit, TLS certificate expiry, baseline checks
-- **Backups**: status, age, destination verification, Restic repository status
-- **Diagnostics**: `incident_diagnose`, `security_baseline`, `backup_audit`, `infrastructure_report`
-- **Spectre suite (gated)**: 16 read tools + 5 act tools bridged over the suite control-plane API, see [Spectre suite integration](#spectre-suite-integration)
+• **Host**: CPU, memory, load, uptime, disk usage, inode exhaustion, OS/kernel info, network interfaces
+• **Docker**: daemon health, container inventory, health/restart counts, inspection, bounded logs, images, volumes
+• **Services**: systemd status, journal search, failure diagnostics
+• **Security**: listening ports, firewall status, SSH audit, TLS certificate expiry, baseline checks
+• **Backups**: status, age, destination verification, Restic repository status
+• **Diagnostics**: `incident_diagnose`, `security_baseline`, `backup_audit`, `infrastructure_report`
+• **Spectre suite (gated)**: 16 read tools + 5 act tools bridged over the suite control-plane API, see [Spectre suite integration](#spectre-suite-integration)
 
 ## Tools
 
@@ -146,22 +146,22 @@ The suite tools bridge to the [spectre-suite](https://github.com/bigwalkdoe/spec
 2. Point `spectre-mcp` at it: `SPECTRE_API_URL` (default `http://127.0.0.1:8106`), `SPECTRE_API_KEY` or `SPECTRE_API_KEY_FILE`.
 3. Act tools are **preview-first**: with `confirm=false` (default) they return the job/workflow metadata plus the gates in effect and execute nothing.
 4. Execution requires both the per-call `confirm=true` **and** the environment gates:
-   - `SPECTRE_MCP_ALLOW_MUTATIONS=1`, allows mutating actions (config set, schedule changes, non-sudo job runs).
-   - `SPECTRE_MCP_ALLOW_SUDO=1`, allows root execution when the server itself runs as root; sudo jobs are otherwise refused with `run: sudo spectre run <job>`.
+   • `SPECTRE_MCP_ALLOW_MUTATIONS=1`, allows mutating actions (config set, schedule changes, non-sudo job runs).
+   • `SPECTRE_MCP_ALLOW_SUDO=1`, allows root execution when the server itself runs as root; sudo jobs are otherwise refused with `run: sudo spectre run <job>`.
 
 If the suite API is unreachable or unconfigured, the suite tools return a structured `{"ok": false, "status": "suite_unavailable", "reason": …}` result and the server still starts.
 
 ## Security model
 
-- Read-only infrastructure tools by default, no write or remediation operations
-- Suite act tools are opt-in: per-call `confirm=true` previews plus env gates (`SPECTRE_MCP_ALLOW_MUTATIONS`, `SPECTRE_MCP_ALLOW_SUDO`); sudo jobs are refused unless the server runs as root with the sudo gate enabled
-- No unrestricted shell execution or arbitrary Python evaluation
-- Allowlisted commands with validated, non-shell parameters
-- Secret redaction (passwords, tokens, API keys, common patterns)
-- Path traversal prevention and safe filesystem access
-- Command timeouts and bounded output
-- Audit logging of every tool invocation
-- Permission architecture ready for future controlled remediation
+• Read-only infrastructure tools by default, no write or remediation operations
+• Suite act tools are opt-in: per-call `confirm=true` previews plus env gates (`SPECTRE_MCP_ALLOW_MUTATIONS`, `SPECTRE_MCP_ALLOW_SUDO`); sudo jobs are refused unless the server runs as root with the sudo gate enabled
+• No unrestricted shell execution or arbitrary Python evaluation
+• Allowlisted commands with validated, non-shell parameters
+• Secret redaction (passwords, tokens, API keys, common patterns)
+• Path traversal prevention and safe filesystem access
+• Command timeouts and bounded output
+• Audit logging of every tool invocation
+• Permission architecture ready for future controlled remediation
 
 ## Installation
 
@@ -280,9 +280,9 @@ spectre_mcp/
 
 ## Limitations
 
-- Read-only MVP; remediation is not implemented
-- Some integrations require system utilities and permissions
-- Host metrics inside containers reflect the container unless host `/proc` is mounted
+• Read-only MVP; remediation is not implemented
+• Some integrations require system utilities and permissions
+• Host metrics inside containers reflect the container unless host `/proc` is mounted
 
 ## Contributing
 
@@ -297,7 +297,7 @@ https://arcvanti-devtools.fly.dev/catalog/
 
 ## Commercial License
 
-Evaluate locally. For supported/production use, get a commercial license at [Arcvanti Devtools](https://arcvanti-devtools.fly.dev/catalog/) — or get the [Bundle](https://arcvanti-devtools.fly.dev/catalog/) for all tools.
+Evaluate locally. For supported/production use, get a commercial license at [Arcvanti Devtools](https://arcvanti-devtools.fly.dev/catalog/): or get the [Bundle](https://arcvanti-devtools.fly.dev/catalog/) for all tools.
 
 ### Activate a license
 
