@@ -2,7 +2,7 @@ def test_tampered_token_rejected_offline(monkeypatch):
     import base64
     import os
 
-    from spectre.license import _verify_offline
+    from spectre_mcp.license import _verify_offline
 
     # Build a token with a valid signature shape but flip a payload byte.
     tok = os.environ.get("SPECTRE_LICENSE_TOKEN") or open("/tmp/opencode/token_spectre-mcp.txt").read().strip()
@@ -31,5 +31,5 @@ def test_expired_lease_rejected(monkeypatch):
     keys = load_signing_keys()
     tok = sign_token({"aud": "spectre-mcp", "sub": "o", "jti": "l", "sku": "s", "tier": "t",
                       "offline_until": int(time.time()) - 10}, keys.private)
-    from spectre.license import _verify_offline
+    from spectre_mcp.license import _verify_offline
     assert _verify_offline(tok, "spectre-mcp") is False

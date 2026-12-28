@@ -17,3 +17,6 @@ htmlcov/
 docs/codebase-notes.md
 docs/superpowers/
 
+# signing keys (must never be committed)
+sops/
+
