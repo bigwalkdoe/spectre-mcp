@@ -5,7 +5,16 @@ def test_tampered_token_rejected_offline(monkeypatch):
     from spectre_mcp.license import _verify_offline
 
     # Build a token with a valid signature shape but flip a payload byte.
-    tok = os.environ.get("SPECTRE_LICENSE_TOKEN") or open("/tmp/opencode/token_spectre-mcp.txt").read().strip()
+    # Skips when no real token source is available (CI without a token file).
+    tok = os.environ.get("SPECTRE_LICENSE_TOKEN")
+    tok_path = "/tmp/opencode/token_spectre-mcp.txt"
+    if not tok:
+        try:
+            tok = open(tok_path).read().strip()
+        except FileNotFoundError:
+            import pytest
+
+            pytest.skip(f"no license token source available ({tok_path} missing)")
     h, p, s = tok.split(".")
     # tamper payload
     raw = base64.urlsafe_b64decode(p + "=" * (-len(p) % 4))
