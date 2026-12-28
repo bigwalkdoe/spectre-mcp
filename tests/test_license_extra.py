@@ -1,7 +1,8 @@
 def test_tampered_token_rejected_offline(monkeypatch):
-    import base64, json, os
-    from pathlib import Path
-    from spectre.license import _verify_offline, _token_file
+    import base64
+    import os
+
+    from spectre.license import _verify_offline
 
     # Build a token with a valid signature shape but flip a payload byte.
     tok = os.environ.get("SPECTRE_LICENSE_TOKEN") or open("/tmp/opencode/token_spectre-mcp.txt").read().strip()
@@ -17,9 +18,8 @@ def test_tampered_token_rejected_offline(monkeypatch):
 
 
 def test_expired_lease_rejected(monkeypatch):
-    import base64, json, time
     # token with offline_until in the past
-    import os
+    import time
     # reuse signing via arcvanti-devtools if available
     try:
         sys_path = __import__("sys").path
