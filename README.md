@@ -4,7 +4,7 @@
 
 **Infrastructure operations MCP server, read-only diagnostics plus gated Spectre suite actions**
 
-[![License: Proprietary](https://img.shields.io/badge/License-Proprietary-yellow.svg)](LICENSE)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue)](LICENSE)
 [![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue.svg)](pyproject.toml)
 [![Tests](https://img.shields.io/badge/tests-49%20passing-brightgreen.svg)](#testing)
 [![MCP Compatible](https://img.shields.io/badge/MCP-compatible-8A2BE2.svg)](https://modelcontextprotocol.io)
@@ -290,22 +290,7 @@ Contributions are welcome. Please run tests, linting, and type checks before sub
 
 ## License
 
-Proprietary. Copyright (c) 2026 bigwalkdoe. All rights reserved.
-No use, copy, modify, distribute, or sublicense rights are granted except
-under a commercial license agreement. Commercial licenses:
-https://arcvanti-devtools.fly.dev/catalog/
+Community edition: Apache License 2.0. Copyright (c) 2026 Arcvanti. See [LICENSE](LICENSE).
 
-## Commercial License
-
-Evaluate locally. For supported/production use, get a commercial license at [Arcvanti Devtools](https://arcvanti-devtools.fly.dev/catalog/): or get the [Bundle](https://arcvanti-devtools.fly.dev/catalog/) for all tools.
-
-### Activate a license
-
-```bash
-export DEVTOOLS_LICENSE_KEY="your-license-key"
-export DEVTOOLS_ENFORCE=1
-spectre-mcp
-```
-
-License validation is opt-in. When `DEVTOOLS_ENFORCE=1`, `spectre-mcp` validates the key once at startup against the Arcvanti license server (`LICENSE_SERVER` overrides the default). When unset, no license check runs.
+Evaluate locally under the Apache-2.0 license.
 

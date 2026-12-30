@@ -4,11 +4,11 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "spectre-infra-mcp"
-version = "0.3.1"
+version = "0.3.2"
 description = "Infrastructure operations MCP server: read-only Linux/Docker diagnostics plus gated Spectre suite actions."
 readme = "README.md"
 requires-python = ">=3.12"
-license = { text = "Proprietary" }
+license = "Apache-2.0"
 authors = [{ name = "Spectre", email = "bigwalkdoe@gmail.com" }]
 maintainers = [{ name = "Spectre", email = "bigwalkdoe@gmail.com" }]
 keywords = ["mcp", "infrastructure", "devops", "docker", "systemd", "monitoring", "diagnostics"]
